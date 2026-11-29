@@ -10,7 +10,9 @@
 <meta property="og:description" content="Trouvez un lieu pour votre projet partout dans Marseille, ou référencez le vôtre. Gratuit, sans intermédiaire, sans commission.">
 <meta property="og:image" content="https://espaces-partages.underwave.fr/img/espaces-partages-story.png">
 <meta property="og:locale" content="fr_FR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23defe52'/%3E%3Ccircle cx='11' cy='20' r='4' fill='%23ea33d2'/%3E%3Ccircle cx='22' cy='11' r='4' fill='%23ea33d2'/%3E%3Cpath d='M11 20 Q12 9 22 11' stroke='%23000' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="img/logo/icone-couleur-sur-lime.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
 <style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-tight-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-tight-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/inter-tight-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
@@ -710,7 +712,15 @@ h1,h2,h3{font-weight:400}
 /* En-tête */
 header.top{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--line)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.brand{display:flex;flex-direction:row;align-items:center;gap:14px;text-decoration:none;line-height:1}
+.brand-t{display:flex;flex-direction:column}
+.ep-logo{display:block;flex:none;width:58px;height:auto}
+.ep-logo-d{fill:var(--magenta)}.ep-logo-h{fill:var(--black)}
+.th-noir .ep-logo .ep-logo-d,.ep-logo.inv .ep-logo-d{fill:var(--lime)}
+.hero2 .ep-logo{width:84px;color:#fff;margin-bottom:4px}
+@media (max-width:760px){.hero2 .ep-logo{width:64px}}
+footer .ep-foot{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:22px;letter-spacing:-.02em;font-weight:500}
+footer .ep-foot .ep-logo{width:44px}
 .brand b{font-weight:500;font-size:var(--big);letter-spacing:-.03em}
 .brand span{font-size:var(--small);margin-top:.35em}
 nav.main{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
@@ -1049,6 +1059,7 @@ details.mail pre{white-space:pre-wrap;font:inherit;font-size:14px;padding:0 14px
 @media (max-width:760px){
   .bar{flex-wrap:nowrap;padding-block:10px}
   .brand b{font-size:24px}
+  .brand{gap:10px}.ep-logo{width:42px}
   .brand span{font-size:12px}
   .menu-btn{display:inline-flex;align-items:center;gap:4px;flex:none}
   nav.main{display:none}
@@ -1090,7 +1101,7 @@ table.adm th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-w
 
 <header class="top">
   <div class="bar g">
-    <a class="brand" href="#accueil"><b>Espaces Partagés</b><span>Répertoire culturel marseillais · collaboratif</span></a>
+    <a class="brand" href="#accueil" aria-label="Espaces Partagés, accueil"><svg class="ep-logo" viewBox="0 0 260 210" aria-hidden="true"><rect x="10" y="10" width="150" height="150" fill="currentColor"/><rect x="100" y="50" width="150" height="150" fill="none" stroke="currentColor" stroke-width="20"/><rect x="110" y="60" width="50" height="100" class="ep-logo-d"/><circle cx="148" cy="113" r="6" class="ep-logo-h"/></svg><span class="brand-t"><b>Espaces Partagés</b><span>Répertoire culturel marseillais · collaboratif</span></span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav class="main" id="nav" aria-label="Menu principal"></nav>
   </div>
@@ -1100,6 +1111,7 @@ table.adm th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-w
 
 <footer>
   <div>
+    <div class="ep-foot"><svg class="ep-logo" viewBox="0 0 260 210" aria-hidden="true"><rect x="10" y="10" width="150" height="150" fill="currentColor"/><rect x="100" y="50" width="150" height="150" fill="none" stroke="currentColor" stroke-width="20"/><rect x="110" y="60" width="50" height="100" class="ep-logo-d"/><circle cx="148" cy="113" r="6" class="ep-logo-h"/></svg><span>Espaces Partagés</span></div>
     <div>Espaces Partagés est un projet porté par l’association Underwave.</div>
     <div style="margin-top:6px"><a href="#a-propos">À propos</a> · <a href="#regles">Charte</a> · <a href="#ne-ici">Né ici</a> · <a href="#partager" id="lkShare">Partager le projet</a> · <a href="#alt">Parler de son projet sur ALT</a> · <a href="https://underwave.fr/" target="_blank" rel="noopener">Site Underwave</a> · <a href="https://www.instagram.com/underwaveconcept/" target="_blank" rel="noopener">Instagram</a><br><a href="#mentions-legales">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a> · Contact : underwave.asso@gmail.com</div>
   </div>
@@ -3893,6 +3905,7 @@ function viewAccueil(){
   $("#app").innerHTML=`
   <section class="hero2 th-noir"><canvas class="ep-map" aria-hidden="true"></canvas>
     <div class="in g">
+      <svg class="ep-logo inv" viewBox="0 0 260 210" aria-hidden="true"><rect x="10" y="10" width="150" height="150" fill="currentColor"/><rect x="100" y="50" width="150" height="150" fill="none" stroke="currentColor" stroke-width="20"/><rect x="110" y="60" width="50" height="100" class="ep-logo-d"/><circle cx="148" cy="113" r="6" class="ep-logo-h"/></svg>
       <span class="kicker">Un projet porté par l’association Underwave</span>
       <h1>Trouvez un lieu pour votre projet, partout dans Marseille.</h1>
       <p>Lieux et porteur·ses de projets se contactent directement. Gratuit, sans intermédiaire, sans commission.</p>
